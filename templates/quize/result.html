@@ -1,0 +1,17 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<h1>{{quize.title}}</h1>
+
+<p><strong>Score : </strong> {{score}} /{{total}}</p>
+
+ {% if score == total %}
+        <p>🎉 Excellent!</p>
+    {% elif score >= total|divisibleby:2 %}
+        <p>👍 Good job!</p>
+    {% else %}
+        <p>📘 Keep practicing!</p>
+    {% endif %}
+
+
+{% endblock %}

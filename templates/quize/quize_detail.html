@@ -1,0 +1,21 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<h1>{{quize.title}}</h1>
+<p>{{quize.dscription}}</p>
+<strong>Time {{quize.time_limit}}minutes</strong>
+<h3>Instructions</h3>
+<ul>
+    <li>Each question has one correct answer</li>
+    <li>No negative marking</li>
+    <li>You cannot go back once submitted</li>
+    <li>Quiz auto-submits when time ends</li>
+</ul>
+<a href="{% url 'quize_start' quize.id%}">
+<button>
+    Start Quiz
+</button>
+</a>
+<a href='{% url "quize_list" %}'>Back</a>
+
+{% endblock %}

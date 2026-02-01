@@ -1,0 +1,23 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<h1>Available Quizes</h1>
+{% if quizzes %}
+    <ul>
+        {% for quize in quizzes %}
+        <li>
+        <strong><a href="{% url 'quize_detail' quize.id %}">
+            {{quize.title}}
+        </a>
+         </strong><br>
+        <p>{{quize.description}}</p><br>
+        <p>Time : {{quize.time_limit}} minutes</p>
+        </li>
+        {% endfor %}
+    </ul>
+
+{% else %}
+<p> No available quizes</p>
+{% endif %}
+<p>Your quizzes will appear here.</p>
+{% endblock %}

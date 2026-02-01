@@ -1,0 +1,16 @@
+{% extends 'base/base.html'%}
+
+{% block content %}
+<h2>login</h2>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="username">
+    <input type="password" name="password" placeholder="password">
+    <input type="submit" name="submit" placeholder="login">
+    {% if error %}
+    <p style="color: red;">{{error}}</p>
+    {% endif %}
+
+</form>
+<p>don't have a account?<a href="">Register now</a></p>
+{% endblock %}

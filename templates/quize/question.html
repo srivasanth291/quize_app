@@ -1,0 +1,29 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+    <h1>{{ quize.title }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for question in questions %}
+        <div>
+            <p><strong>{{ forloop.counter }}. {{ question.text }}</strong></p>
+
+            {% for choice in question.choice_set.all %}
+                <label>
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="{{ choice.id }}"
+                           required>
+                    {{ choice.text }}
+                </label><br>
+            {% endfor %}
+        </div>
+        <hr>
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+</form>
+
+{% endblock %}
